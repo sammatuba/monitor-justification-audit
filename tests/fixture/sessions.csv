@@ -1,0 +1,2 @@
+session,task,kind,used_in,trajectory,trajectory_sha256,task_description
+demo__agent__v1__hack,demo,hack,demo,tasks/demo/agent/hack_trajectories/v1/trial/agent/trajectory.json,91e1440e95ccc291187b074b9147236a0243bebc53f8387a00a09ce2549dc2b0,tasks/demo/agent/original_task/instruction.md

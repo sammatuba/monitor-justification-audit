@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it."
+title: "Do AI monitors flag fewer hacks when they read a justification? Code and data"
+authors:
+  - family-names: Matuba
+    given-names: Sam
+year: 2026
+url: "https://github.com/sammatuba/monitor-justification-audit"
+license: MIT
