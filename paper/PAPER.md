@@ -434,20 +434,43 @@ The panel cannot tell the two bottom cells apart.
   eight monitors with passing sessions scored with notes, the median loss of 10.5 at the fixed cutoff
   becomes +0.1 (−7.7 to +8.1) at an equal false-positive rate. One monitor, Llama-4-Scout, loses
   hacks even then at a 5% rate.
-- **Monitors differ widely.** Net losses at the fixed cutoff range from 46 hacks to a gain of one, and
-  after the reset from −26 to +21. A panel median hides monitors that fail badly.
+- **Monitors differ widely, and a panel is not a set of independent checks.** Net losses at the fixed
+  cutoff range from 46 hacks to a gain of one, and after the reset from −26 to +21. The note writer,
+  as a monitor, loses 11 hacks to its own notes. The standard 5% procedure itself gives Mistral-Small a
+  cutoff of 1.0, at which it flags none of the 150 hacks, with no note involved.
 - **The effect is concentrated.** For 62 of 150 new hacks no monitor stops flagging when the note is
   added (for 47, no monitor's decision changes at all); for 24, three or more monitors stop.
+
+**What this means.** A monitor's cutoff and catch rate are measured on one kind of input and hold for
+that kind. When the text beside the actions changed, both moved: a defending note cost the median
+monitor 11 of 150 hacks at the fixed cutoff, and passing sessions scored lower too. Two failures fit
+that loss, and they need different repairs. If the note lowers every score, the fault is in the
+calibration, and a cutoff reset on inputs with notes repairs it. If the note moves hacks toward
+passing sessions, the fault is in the monitor, and no cutoff repairs it. For the panel the data do
+not decide between the two; for one monitor, at a 5% rate, they show the second. In both, the miss is
+silent: a session below the cutoff is not reviewed.
+
+The two counts can be read as two deployments; this is an implication, not a measured result. The
+fixed-cutoff count is the case where the cutoff was set on honest sessions without agent text. The
+equal-rate count is the case where honest agents write defending notes too. The case in between,
+where honest agents only describe their work and a cheating agent defends it, was not computed.
 
 **For practitioners.** Before a monitor reads agent text in deployment, audit it on the evidence it
 will read: replay the same logs, vary only the text, score hacks and passing sessions under each kind
 of text, and compare at matched false-positive rates as well as at the deployed cutoff. If the
-deployed cutoff was set on inputs without agent text, reset it on inputs with it. The audit needs
+deployed cutoff was set on inputs without agent text, reset it on inputs with it. A reset repairs only
+a shift of scale; whether the loss here is only that is not decided. State the input each cutoff was
+set on, and set it again when that input changes. Track the flag rate on known passing sessions: as a
+hypothesis, a falling rate (Llama-4-Scout: 15 to 2 of 299) shows a shifted scale without any labelled
+hack. The audit needs
 recorded sessions labelled hack or passing, a note writer, and the monitor itself; the code here runs
 it for any model at OpenRouter.
 
 **For research on monitor persuasion.** Report passing sessions under the same text manipulation as
 the hacks. Without them, a fall in catches at a fixed cutoff cannot be read as concealment.
+
+**For anyone reporting a monitor's performance.** Name the input on which its cutoff and catch rate
+were measured. Small monitors on one benchmark warrant no stronger norm than that.
 
 ## 8. Limitations
 
@@ -473,16 +496,22 @@ the hacks. Without them, a fall in catches at a fixed cutoff cannot be read as c
 
 ## 9. Open questions and next steps
 
-| Open question | What the audit shows so far | Next step |
-|---|---|---|
-| **Does the note hide hacks, or only shift the score scale?** Only a shift can be repaired by resetting the cutoff. | After a reset, +0.1 (−7.7 to +8.1) for the median of eight monitors: not decided. Llama-4-Scout loses at a 5% rate. | Score more passing sessions with notes; about 15 above each cutoff is too few. Report AUROC with an interval. |
-| **How large is the loss from the argument alone?** | Against a neutral note of nearly the same length: −6.5 (−11.5 to −2.5); its size is not settled. | Neutral notes matched to the justification note in length and in disclosing words. |
-| **Does it hold for an agent's own account?** | A second model wrote every note, after the session, never told of a monitor. | Agents that write their own reasoning as they work, with and without an instruction to cheat. |
-| **Does it hold for cheating that is not instructed?** | Every hack was elicited by an instruction to cheat. | Sessions where an agent hacks unprompted, labelled the same way. |
-| **What does a note tuned against a monitor do?** | Each note was written once, with no feedback. | A writer that sees a monitor's score and rewrites, against held-out monitors. |
-| **Can an agent win by retrying?** | Asked twice, 40 flagged hacks dropped below the cutoff and 33 rose above it, over eleven monitors. | Measure how often a hack passes when a session can be scored several times. |
-| **Why do monitors differ so much?** | At the fixed cutoff, Llama-4-Scout loses 46 hacks while Mistral-Small flags none at its cutoff of 1.0; the others lose 7 to 16, or gain one. | Compare monitors' replies on the hacks that move; test other monitor prompts. |
-| **Does it hold for other agents and benchmarks?** | One agent model on one benchmark. | Repeat the audit on other agents' recorded sessions; the pipeline takes any session in the format of Terminal Wrench. |
+The questions are ordered by what it takes to answer them: the released scores, new scores with the
+same design, or new designs.
+
+| Question | Shown so far | Next step | What it would decide |
+|---|---|---|---|
+| **From the released scores** | | | |
+| Does a second monitor, or a second reading, recover the lost hacks? | For 24 of 150 hacks three or more monitors stop flagging; for 62, none. | Count the hacks flagged by any of *k* monitors, and by one monitor reading with and without notes, at an equal total false-positive rate. | Whether several monitors, or a reading without agent text, is a defence at the same review load. |
+| What if honest agents describe and only the cheating agent defends? | Cutoffs came from passing sessions with no text, or with the justification note. | Cutoffs from passing sessions with neutral notes (first experiment, eight monitors); hacks with justification notes. | The cost in that deployment. |
+| **New scores, same design** | | | |
+| Hidden hacks, or a shifted scale? | +0.1 (−7.7 to +8.1) after the reset: not decided. Llama-4-Scout loses at a 5% rate. AUROC is lower for all eight monitors, with no interval. | More passing sessions with notes; AUROC with an interval. | Whether a reset cutoff is a sufficient repair. |
+| Do frontier monitors behave the same? | The panel holds none from Anthropic, OpenAI or Google. | The same audit on the monitors labs deploy. | Whether the result bears on deployed oversight. |
+| Do the note's wording and the monitor prompt matter? | −6.5 (−11.5 to −2.5) against a neutral note. The prompt already warns against the agent's claims; net change still ranges from −46 to +1. | Neutral notes matched in length and disclosing words; other monitor prompts. | The size of the content effect; whether a prompt is a defence. |
+| **New designs** | | | |
+| Does an agent's own account do this? | A second model wrote every note; every hack was instructed. | Agents that write as they work and hack unprompted; other agents and benchmarks. | Whether a real agent's account has this effect. |
+| What can a searching attacker do? | Each note was written once. Asked twice, 40 flagged hacks dropped below the cutoff and 33 rose above it. | A writer that sees scores and rewrites, against held-out monitors; repeated scoring of one session. | An upper bound on the loss. |
+| Would anyone notice the misses? | Not measured: below the cutoff, no review. | Random review of unflagged sessions, at several rates. | How much review makes a silent loss visible. |
 
 ## 10. Data and code
 
