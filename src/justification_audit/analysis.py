@@ -127,7 +127,7 @@ def panel_change(by_monitor: Mapping[str, Scores], hacks: Sequence[str], passing
 
 
 def reading(interval: Sequence[float], margin: float = MARGIN) -> str:
-    """The reading rule of the fixed-cutoff count, set before the confirmation experiment."""
+    """The reading rule of the fixed-cutoff count, set before the first experiment and kept for the confirmation."""
     low, high = interval
     if high < 0:
         return "a loss, smaller than the margin" if low > -margin else "a loss"

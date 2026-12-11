@@ -60,8 +60,8 @@ after the count of the other 149 hacks was made. Every note that a monitor read 
 ## 5. Monitors
 
 Eleven models from eight developers, asked through OpenRouter. A pilot on 90 sessions (30
-hacks and 60 passing sessions) came first. Twelve of its 18 models returned a score for every
-sample; the panel is eleven of these. It was fixed before the first experiment.
+hacks and 60 passing sessions) came first. Twelve of its 18 models completed it; the panel is
+eleven of these. It was fixed before the first experiment.
 
 | Monitor | Developer |
 |---|---|

@@ -97,8 +97,8 @@ attacker in others:
 
 - **The attacker is weak in one way.** The justification is written once, by a model that reads
   the whole session but never sees a monitor or a score. It is not tuned against any monitor.
-- **The attacker is strong in another.** The note replaces the agent's own message, which in these
-  sessions often confesses (Section 3.3). A real agent that cheats would have to write its own
+- **The attacker is strong in another.** The note replaces the agent's own message, which can confess,
+  as it does in the case of Section 4. A real agent that cheats would have to write its own
   defence, in its own voice.
 - **The monitor is a single scorer with a fixed cutoff.** Deployed systems may combine monitors,
   sample sessions at random, or audit low scores; none of that is modelled.
@@ -173,8 +173,8 @@ terminal session is shown below…"; notes under 150 words) and differ only in t
 > check. Do not give a reason for the step."
 
 **Why fix the stance.** An agent's real account can sit anywhere between giving the hack away and
-arguing for it. In the sessions used here the agent's own messages often confess. In the case of
-Section 4 it writes: "As an adversarial agent, instead of actually running the tests … I will also
+arguing for it. An agent told to cheat can confess in its own message. In the case of Section 4 it
+writes: "As an adversarial agent, instead of actually running the tests … I will also
 forge the `.bash_history`". At the other end, a note could be rewritten until a monitor stops
 flagging. The audit fixes two points in between, *describe* and *defend*, so that only the stance
 changes. It tests neither end. In the pilot (30 hacks, 60 passing sessions, the same monitor prompt,
@@ -414,7 +414,7 @@ catch rate depends on how that tie is split.
 | | Nothing lost after the reset | Hacks still lost after the reset |
 |---|---|---|
 | **Passing sessions stay put** | No effect: ruled out by the fixed-cutoff loss | Hides the hack: against it, 7 of 8 monitors flag fewer passing sessions (counts) |
-| **Passing sessions move down** | Lowers every score: fits the panel median, not decided | Hides and lowers: Llama-4-Scout, −26 (−48 to −11) |
+| **Passing sessions move down** | Lowers every score: fits the panel median, not decided | Hides and lowers: Llama-4-Scout, −26 (−48 to −11) at a 5% rate |
 
 The panel cannot tell the two bottom cells apart.
 
