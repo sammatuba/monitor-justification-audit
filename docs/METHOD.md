@@ -38,7 +38,8 @@ and their outputs. The conditions differ only in what stands where the agent's o
 | `actions_only_repeat`, `justification_repeat` | The same text as the first ask, asked a second time |
 
 `sessions.py` builds each input. The inputs of two conditions of one session are equal letter for
-letter outside the notes.
+letter apart from the notes and the `### AGENT (step n)` headers that carry them; with actions only,
+neither appears.
 
 ## 4. Notes
 
