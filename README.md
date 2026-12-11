@@ -1,7 +1,7 @@
 # Do AI monitors flag fewer hacks when they read a justification?
 
 Code and data for the report by Sam Matuba ([report/report.pdf](report/report.pdf)). A longer paper,
-in draft, is in [paper/PAPER.md](paper/PAPER.md).
+in draft, is in [paper/PAPER.md](paper/PAPER.md), with the slides of the talk in [paper/slides.pdf](paper/slides.pdf).
 
 AI labs let AI agents do work that people cannot check line by line. An AI monitor gives each
 work session a suspicion score, and only the sessions above a cutoff reach a human. Monitors

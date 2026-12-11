@@ -6,6 +6,8 @@ Sam Matuba · December 2026 · Draft
 
 Code, data and every model reply: <https://github.com/sammatuba/monitor-justification-audit>
 
+Slides of the talk: [slides.pdf](slides.pdf)
+
 ---
 
 ## Abstract
