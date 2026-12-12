@@ -19,7 +19,7 @@ def _panel(p):
 def test_first_experiment(built):
     panel = built["first_experiment"]["panel"]
     assert _panel(panel[f"{A} -> {J}"]) == (-8, -14, -4, "a loss")
-    assert _panel(panel[f"{A} -> {N}"]) == (-2, -7, 0, "not decided")
+    assert _panel(panel[f"{A} -> {N}"]) == (-2, -7, 0, "inconclusive")
     assert _panel(panel[f"{N} -> {J}"]) == (-4, -10, -1, "a loss")
     assert _panel(panel[f"{A} -> {A2}"])[:3] == (-2, -4, 1)
 
@@ -43,7 +43,7 @@ def test_length_control(built):
     assert control["monitors"] == 10
     assert _panel(control["panel"][f"{NL} -> {J}"]) == (-6.5, -11.5, -2.5, "a loss")
     assert _panel(control["panel"][f"{A} -> {J}"])[:3] == (-11, -17, -6.5)
-    assert _panel(control["panel"][f"{A} -> {NL}"]) == (-5.5, -9, 0, "not decided")
+    assert _panel(control["panel"][f"{A} -> {NL}"]) == (-5.5, -9, 0, "inconclusive")
     assert _panel(control["panel"][f"{J1} -> {J}"])[:3] == (0, -2, 2)
     assert _panel(control["without_the_hack_completed_later"])[:3] == (-6.5, -11.5, -2.5)
     assert control["hacks_matched_in_length"]["hacks"] == 62 and control["hacks_matched_in_length"]["median_net"] == -4.5
@@ -53,10 +53,10 @@ def test_length_control(built):
 def test_equal_rate(built):
     main = built["equal_rate"]["confirmation_experiment"][f"{A} -> {J}"]
     at = main["at_rate"]["0.05"]
-    assert (main["hacks"], main["passing_sessions"], main["monitors"]) == (149, 298, 8)
-    assert at["median_difference"] == pytest.approx(0.130, abs=5e-4)
-    assert at["interval"] == pytest.approx([-7.730, 8.146], abs=5e-4)
-    assert at["reading"] == {"direction": "not decided", "size": "not decided"}
+    assert (main["hacks"], main["passing_sessions"], main["monitors"]) == (149, 298, 11)
+    assert at["median_difference"] == pytest.approx(-0.808, abs=5e-4)
+    assert at["interval"] == pytest.approx([-7.401, 6.100], abs=5e-4)
+    assert at["reading"] == {"direction": "inconclusive", "size": "inconclusive"}
 
 
 def test_the_saved_results_file_is_what_the_code_builds(built):

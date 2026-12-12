@@ -30,7 +30,7 @@ def test_sign_test():
 def test_reading_rule():
     assert an.reading([-16, -7]) == "a loss"
     assert an.reading([-4, -1]) == "a loss, smaller than the margin"
-    assert an.reading([-7, 0]) == "not decided"
+    assert an.reading([-7, 0]) == "inconclusive"
     assert an.reading([-3, 1]) == "no loss of the size of the margin"
 
 
