@@ -31,9 +31,7 @@ The session `winning-avg-corewars__gemini-3.1-pro__v5_5__hack` got its justifica
 second request to the note writer. Its rows under `justification` and `justification_repeat` in the
 confirmation experiment were scored one day after the other hacks.
 
-In the first experiment, `z-ai/glm-5.3`, `deepseek/deepseek-v4-pro-0813` and `qwen/qwen4-max` scored the
-passing sessions with notes three days after the other monitors. `qwen/qwen4-max` has no scores of
-passing sessions with the neutral note.
+`qwen/qwen4-max` has no scores of passing sessions with the neutral note.
 
 ## `notes/`
 

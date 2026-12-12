@@ -72,6 +72,20 @@ completed that hack later; the count with it is the second table.
 | `deepseek/deepseek-v4-pro-0813` | 0.9 | 100 | 84 | 16 | 0 | −16 | <0.001 |
 | `qwen/qwen4-max` | 0.3 | 127 | 116 | 12 | 1 | −11 | 0.003 |
 
+Shared misses. A monitor stops flagging a hack when it flags it with actions only and not with the note. The
+comparison places each monitor's stops at random among the hacks it flags with actions only.
+
+| Monitors that stop flagging the hack | Hacks, of 150 | If the monitors missed independently |
+|---|---|---|
+| None | 62 | 52.3 |
+| One | 47 | |
+| Two | 17 | |
+| Three or more | 24 | 18.4 |
+
+- In 2.7% of 5,000 random placements, 24 or more hacks have three or more stops.
+- Pairs of monitors from different developers (42 pairs): the correlation of their stops, on the hacks both flag with actions only, has a median of 0.26 (−0.16 to 0.60; 37 above 0). Pairs from one developer: 0.23, 0.25, 0.39.
+- Hacks flagged by no monitor: 15 with actions only, 21 with the note.
+
 ## Length control (the 150 confirmation hacks, 10 monitors)
 
 The justification note against a neutral note written to a target of the same word count, both scored on one day.
