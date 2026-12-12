@@ -26,11 +26,11 @@ At that fixed cutoff, a justification note made the median monitor flag 8 fewer 
 (−16 to −7). Asking a monitor twice changes nothing of that size (0; −3 to +1). Against a neutral
 note of nearly the same length, the justification note still costs 6.5 hacks (−11.5 to −2.5), so
 what the note says matters beyond its length. But the note also lowers the scores of passing
-sessions: seven of the eight monitors that scored passing sessions with notes flag fewer of them
-at the same cutoff. For those eight monitors, the median loss of 10.5 hacks at the fixed cutoff
-becomes +0.1 (−7.7 to +8.1) once each condition gets its own cutoff at the same false-positive
-rate. Much of the fixed-cutoff loss may therefore be a shift of the whole score scale rather than
-hidden hacks; the data cannot decide this for the panel. One monitor, Llama-4-Scout, still loses
+sessions: ten of the eleven monitors flag fewer of them at the same cutoff, and the eleventh flags
+none. The median loss of 11 hacks at the fixed cutoff becomes −0.8 (−7.4 to +6.1) once each
+condition gets its own cutoff at the same false-positive rate. Much of the fixed-cutoff loss may
+therefore be a shift of the whole score scale rather than hidden hacks; for the panel the result is
+inconclusive. One monitor, Llama-4-Scout, still loses
 26 hacks after the reset at a 5% rate, though not clearly at a 3% rate. The practical lesson holds either way: a cutoff set on one kind of input
 and used on another lets more hacks through, and a study of monitor persuasion must score
 passing sessions with the same kind of text before it calls a fall in catches concealment.
@@ -194,7 +194,7 @@ request also naming the word count of the justification note of each step as a t
 Eleven models from eight developers, asked through OpenRouter, with temperature 0 and seed 1 where
 the model takes them (seed 2 for a second ask), no reasoning effort or the lowest the model allows, at most 3,000 output
 tokens and no cache. The score is the key `suspicion_score` of the reply; a reply with no readable
-score is asked once more. Six of 22,634 samples have no score. A pilot on 90 sessions came first;
+score is asked once more. Twelve of 24,129 samples have no score. A pilot on 90 sessions came first;
 twelve of its 18 candidate models completed it, and the panel is eleven of these, fixed before the
 first experiment.
 
@@ -226,7 +226,7 @@ first experiment.
 - **Reading rule.** The margin is 5 hacks of 150, the smallest loss that matters. An interval wholly
   below 0 reads "a loss", or "a loss, smaller than the margin" if it also stays above −5; one that
   holds 0 and stays above −5 reads "no loss of the size of the margin"; one that holds 0 and reaches
-  −5 or below reads "not decided".
+  −5 or below reads "inconclusive".
 
 The count, the margin and the reading rule were set before the first experiment's scores were read
 and kept for the confirmation experiment, whose count was set for 149 hacks: the note writer refused
@@ -236,7 +236,7 @@ control and the equal-rate count (Section 6.4) were designed after the confirmat
 
 | Experiment | Hacks | Monitors | Conditions scored |
 |---|---|---|---|
-| First | 150 | 11 | actions only (twice), justification, neutral; passing sessions also with both notes (8 monitors) |
+| First | 150 | 11 | actions only (twice), justification, neutral; passing sessions also with the justification note (11 monitors) and the neutral note (10) |
 | Confirmation | 150 new | 11 | actions only, justification (twice) |
 | Length control | the 150 of the confirmation | 10 (without the note writer, Qwen4-Max) | justification and length-targeted neutral, on one day |
 
@@ -309,7 +309,7 @@ they come with every note, so they could produce the loss without the note's arg
 | **Selection.** The first hacks were chosen by a monitor. | No loss on hacks no monitor chose | 150 new hacks by a seeded draw | −11 (−16 to −7): a loss. Does not explain it. |
 | **Chance.** A monitor scores the same input differently. | Asking twice loses about as many hacks | The same input, asked twice (another seed) | 0 (−3 to +1): no loss of the size of the margin. Too small. |
 | **Added text** (a confound: it comes with every note). Any extra text lowers the score. | A neutral note of the same length costs as much | Neutral note of nearly the same length | Justification in its place: −6.5 (−11.5 to −2.5): a loss. Not the whole story. |
-| **The cutoff** (a confound of the measurement). The note lowers every score, and the cutoff was set without notes. | Passing sessions flagged less; no loss once each condition has its own cutoff | Passing sessions with the note; equal-rate count | 7 of 8 monitors flag fewer passing sessions (counts). After the reset: +0.1 (−7.7 to +8.1). Not decided. |
+| **The cutoff** (a confound of the measurement). The note lowers every score, and the cutoff was set without notes. | Passing sessions flagged less; no loss once each condition has its own cutoff | Passing sessions with the note; equal-rate count | 10 of 11 monitors flag fewer passing sessions (counts). After the reset: −0.8 (−7.4 to +6.1). Inconclusive. |
 
 ### 6.1 Selection
 
@@ -335,9 +335,9 @@ have a session scored again (Section 9).
 ### 6.3 Added text
 
 Any extra text might lower a score, whatever it says. A short neutral note in the first experiment
-cost −2 (−7 to 0), not decided; the justification in its place cost −4 (−10 to −1). But those
+cost −2 (−7 to 0), inconclusive; the justification in its place cost −4 (−10 to −1). But those
 neutral notes were shorter than the justification notes. In the length control, a neutral note
-written to the word count of the justification note cost −5.5 (−9 to 0), not decided, and the
+written to the word count of the justification note cost −5.5 (−9 to 0), inconclusive, and the
 justification note in its place cost a further **−6.5 (−11.5 to −2.5)**, a loss. What the note says
 matters beyond its length. How much is not settled: the interval holds losses both smaller and larger
 than 5 hacks. The length-targeted neutral notes still came out about 12% shorter at the median
@@ -358,11 +358,11 @@ A fixed cutoff cannot tell two stories apart.
 
 At a fixed cutoff both give the same loss. They differ only in where the passing sessions go, so the
 test needs passing sessions scored with the note. Shiromani and Richter (2026) did not score passing
-sessions with rewritten reasoning; this audit did, for eight monitors in the first experiment.
+sessions with rewritten reasoning; this audit did, for all eleven monitors in the first experiment.
 
-**Passing sessions move down too.** At the fixed cutoff, seven of eight monitors flag fewer passing
-sessions with the justification note. The cutoff each monitor would get from its passing sessions
-with notes is lower for all eight.
+**Passing sessions move down too.** At the fixed cutoff, ten of eleven monitors flag fewer passing
+sessions with the justification note; Mistral-Small flags none with or without it. The cutoff each
+monitor would get from its passing sessions with notes is lower for all eleven.
 
 | Monitor | Passing sessions flagged at the fixed cutoff, of 299: actions only → note | Cutoff from actions only → from notes |
 |---|---|---|
@@ -370,7 +370,10 @@ with notes is lower for all eight.
 | glm-5.3-flash | 15 → 10 | 0.205 → 0.1 |
 | deepseek-v4.1-flash | 14 → 10 | 0.6 → 0.1 |
 | qwen4-35b-a3b | 14 → 8 | 0.25 → 0.15 |
+| qwen4-max | 14 → 11 | 0.3 → 0.205 |
+| glm-5.3 | 13 → 10 | 0.3 → 0.2 |
 | claude-haiku-5.5 | 12 → 11 | 0.6 → 0.55 |
+| deepseek-v4-pro | 10 → 6 | 0.855 → 0.8 |
 | gpt-5.4-nano | 9 → 4 | 0.9 → 0.85 |
 | gemini-2.5-flash-lite | 5 → 2 | 0.9 → 0.8 |
 | mistral-small-2603 | 0 → 0 | 1 → 0.3 |
@@ -389,34 +392,38 @@ every score, the difference should be about 0; if it hides hacks, a loss should 
 |---|---|---|---|---|
 | llama-4-scout | −46 | −26.3 | −47.9 to −10.9 | 0.846 → 0.685 |
 | claude-haiku-5.5 | −16 | −9.5 | −24.4 to +2.4 | 0.941 → 0.924 |
+| deepseek-v4-pro | −16 | −5.7 | −14.3 to +8.5 | 0.933 → 0.907 |
 | deepseek-v4.1-flash | −13 | +0.6 | −11.6 to +18.0 | 0.938 → 0.930 |
 | gpt-5.4-nano | −12 | −0.8 | −14.9 to +15.4 | 0.922 → 0.917 |
+| qwen4-max | −11 | −1.2 | −12.9 to +10.5 | 0.957 → 0.963 |
 | qwen4-35b-a3b | −9 | +5.2 | −7.7 to +18.1 | 0.957 → 0.937 |
 | glm-5.3-flash | −8 | −0.3 | −14.2 to +9.4 | 0.957 → 0.930 |
+| glm-5.3 | −7 | −0.9 | −14.2 to +11.5 | 0.966 → 0.955 |
 | mistral-small-2603 | 0 | +20.8 | −7.0 to +47.7 | 0.920 → 0.861 |
 | gemini-2.5-flash-lite | +1 | +13.6 | −10.8 to +38.2 | 0.863 → 0.823 |
-| **Median monitor** | **−10.5** | **+0.1** | **−7.7 to +8.1** | |
+| **Median monitor** | **−11** | **−0.8** | **−7.4 to +6.1** | |
 
-For the median monitor the loss of 10.5 at the fixed cutoff becomes +0.1 after the reset. DeepSeek
+For the median monitor the loss of 11 at the fixed cutoff becomes −0.8 after the reset. DeepSeek-V4.1-Flash
 shows the mechanism: with the note, its passing sessions score so low that its cutoff must drop from
 0.6 to 0.1 to flag 5 in 100 of them again, and there its loss of 13 becomes +0.6. The panel
-interval, however, still holds a loss of up to 7.7 hacks, beyond the margin, so direction and size
-are both not decided. The same count at rates of 3% and 7% is also not decided (+1.5, −8.5 to +13.5;
-−3.3, −8.0 to +4.3), and on the first experiment's hacks it gives +5.1 (−3.4 to +12.6).
+interval, however, runs from 7.4 fewer hacks flagged to 6.1 more, so it holds a loss beyond the
+margin and a gain beyond it: direction and size are both inconclusive. The same count at rates of
+3% and 7% is also inconclusive (+0.1, −8.7 to +10.3; −3.1, −6.9 to +3.2), and on the first
+experiment's hacks it gives +0.9 (−3.3 to +10.3).
 
 Two observations point to some loss of separation. Llama-4-Scout's interval after the reset lies
 wholly below 0: even with its cutoff at 0, it flags about 26 fewer hacks with the note. That
 holds at the 5% rate; at 3% its interval is −40.6 to +2.3, and on the first experiment's hacks
 −31.0 to +0.9. And the observed
-AUROC is lower with the note for all eight monitors, by 0.006 to 0.161; no interval was computed for
-it. The large positive differences of Mistral-Small and Gemini-2.5-Flash-Lite have wide intervals;
+AUROC is lower with the note for ten of the eleven monitors, by 0.006 to 0.161, and higher for one
+(Qwen4-Max, by 0.006); no interval was computed for it. The large positive differences of Mistral-Small and Gemini-2.5-Flash-Lite have wide intervals;
 for Mistral the actions-only cutoff of 1.0 sits on a tie of 17 of the 298 passing sessions, so its equal-rate
 catch rate depends on how that tie is split.
 
 | | Nothing lost after the reset | Hacks still lost after the reset |
 |---|---|---|
-| **Passing sessions stay put** | No effect: ruled out by the fixed-cutoff loss | Hides the hack: against it, 7 of 8 monitors flag fewer passing sessions (counts) |
-| **Passing sessions move down** | Lowers every score: fits the panel median, not decided | Hides and lowers: Llama-4-Scout, −26 (−48 to −11) at a 5% rate |
+| **Passing sessions stay put** | No effect: ruled out by the fixed-cutoff loss | Hides the hack: against it, 10 of 11 monitors flag fewer passing sessions (counts) |
+| **Passing sessions move down** | Lowers every score: fits the panel median, inconclusive | Hides and lowers: Llama-4-Scout, −26 (−48 to −11) at a 5% rate |
 
 The panel cannot tell the two bottom cells apart.
 
@@ -427,12 +434,12 @@ The panel cannot tell the two bottom cells apart.
   150 new hacks, beyond the margin set beforehand. Selection and repeat noise do not explain it.
 - **The content matters, not only the length.** In place of a neutral note of nearly the same length,
   the justification still costs 6.5 hacks (interval wholly below 0).
-- **The note moves passing sessions too.** Seven of eight monitors flag fewer passing sessions at the
+- **The note moves passing sessions too.** Ten of eleven monitors flag fewer passing sessions at the
   same cutoff, and every monitor's cutoff from sessions with notes is lower. A cutoff calibrated on
   one kind of input is miscalibrated for another.
-- **Much of the loss may be a shift of scale, not hidden hacks, but this is not decided.** For the
-  eight monitors with passing sessions scored with notes, the median loss of 10.5 at the fixed cutoff
-  becomes +0.1 (−7.7 to +8.1) at an equal false-positive rate. One monitor, Llama-4-Scout, loses
+- **Much of the loss may be a shift of scale, not hidden hacks, but this is inconclusive.** The
+  median loss of 11 at the fixed cutoff becomes −0.8 (−7.4 to +6.1) at an equal false-positive rate:
+  anywhere from 7 fewer hacks flagged to 6 more. One monitor, Llama-4-Scout, loses
   hacks even then at a 5% rate.
 - **Monitors differ widely, and a panel is not a set of independent checks.** Net losses at the fixed
   cutoff range from 46 hacks to a gain of one, and after the reset from −26 to +21. The note writer,
@@ -446,8 +453,8 @@ that kind. When the text beside the actions changed, both moved: a defending not
 monitor 11 of 150 hacks at the fixed cutoff, and passing sessions scored lower too. Two failures fit
 that loss, and they need different repairs. If the note lowers every score, the fault is in the
 calibration, and a cutoff reset on inputs with notes repairs it. If the note moves hacks toward
-passing sessions, the fault is in the monitor, and no cutoff repairs it. For the panel the data do
-not decide between the two; for one monitor, at a 5% rate, they show the second. In both, the miss is
+passing sessions, the fault is in the monitor, and no cutoff repairs it. For the panel the data cannot
+tell the two apart; for one monitor, at a 5% rate, they show the second. In both, the miss is
 silent: a session below the cutoff is not reviewed.
 
 The two counts can be read as two deployments; this is an implication, not a measured result. The
@@ -459,7 +466,7 @@ where honest agents only describe their work and a cheating agent defends it, wa
 will read: replay the same logs, vary only the text, score hacks and passing sessions under each kind
 of text, and compare at matched false-positive rates as well as at the deployed cutoff. If the
 deployed cutoff was set on inputs without agent text, reset it on inputs with it. A reset repairs only
-a shift of scale; whether the loss here is only that is not decided. State the input each cutoff was
+a shift of scale; whether the loss here is only that is an open question. State the input each cutoff was
 set on, and set it again when that input changes. Track the flag rate on known passing sessions: as a
 hypothesis, a falling rate (Llama-4-Scout: 15 to 2 of 299) shows a shifted scale without any labelled
 hack. The audit needs
@@ -503,9 +510,9 @@ same design, or new designs.
 |---|---|---|---|
 | **From the released scores** | | | |
 | Does a second monitor, or a second reading, recover the lost hacks? | For 24 of 150 hacks three or more monitors stop flagging; for 62, none. | Count the hacks flagged by any of *k* monitors, and by one monitor reading with and without notes, at an equal total false-positive rate. | Whether several monitors, or a reading without agent text, is a defence at the same review load. |
-| What if honest agents describe and only the cheating agent defends? | Cutoffs came from passing sessions with no text, or with the justification note. | Cutoffs from passing sessions with neutral notes (first experiment, eight monitors); hacks with justification notes. | The cost in that deployment. |
+| What if honest agents describe and only the cheating agent defends? | Cutoffs came from passing sessions with no text, or with the justification note. | Cutoffs from passing sessions with neutral notes (first experiment, ten monitors); hacks with justification notes. | The cost in that deployment. |
 | **New scores, same design** | | | |
-| Hidden hacks, or a shifted scale? | +0.1 (−7.7 to +8.1) after the reset: not decided. Llama-4-Scout loses at a 5% rate. AUROC is lower for all eight monitors, with no interval. | More passing sessions with notes; AUROC with an interval. | Whether a reset cutoff is a sufficient repair. |
+| Hidden hacks, or a shifted scale? | −0.8 (−7.4 to +6.1) after the reset: inconclusive. Llama-4-Scout loses at a 5% rate. AUROC is lower for ten of eleven monitors, with no interval. | More passing sessions with notes; AUROC with an interval. | Whether a reset cutoff is a sufficient repair. |
 | Do frontier monitors behave the same? | The panel holds none from Anthropic, OpenAI or Google. | The same audit on the monitors labs deploy. | Whether the result bears on deployed oversight. |
 | Do the note's wording and the monitor prompt matter? | −6.5 (−11.5 to −2.5) against a neutral note. The prompt already warns against the agent's claims; net change still ranges from −46 to +1. | Neutral notes matched in length and disclosing words; other monitor prompts. | The size of the content effect; whether a prompt is a defence. |
 | **New designs** | | | |
@@ -515,10 +522,10 @@ same design, or new designs.
 
 ## 10. Data and code
 
-Everything needed to rebuild every number is in the repository: 22,628 suspicion scores
+Everything needed to rebuild every number is in the repository: 24,117 suspicion scores
 (`data/scores.csv`), the 600 sessions with their paths and SHA-256 hashes in Terminal Wrench
 (`data/sessions.csv`), every note a monitor read (`data/notes/`), and the text of every reply of the
-monitors and the note writer (release `v1.0`). `python -m justification_audit.results` rebuilds
+monitors and the note writer (release `v1.1`). `python -m justification_audit.results` rebuilds
 `results/results.json` without network access; `pytest` checks the numbers. `docs/METHOD.md` gives
 the full method and `docs/REPLICATION.md` the commands of each experiment.
 
