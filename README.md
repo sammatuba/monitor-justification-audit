@@ -22,7 +22,7 @@ With the actions unchanged, a justification note made monitors flag fewer hacks.
 | | Same note, monitor asked twice | 0 | −3 to +1 |
 | Length control, 10 monitors | Justification note in place of a neutral note of nearly the same length | −6.5 | −11.5 to −2.5 |
 | | Neutral note of nearly the same length added | −5.5 | −9 to 0 |
-| Equal-rate count, 8 monitors | Justification note added, with the cutoff reset for each condition | +0.1 | −7.7 to +8.1 |
+| Equal-rate count, 11 monitors | Justification note added, with the cutoff reset for each condition | −0.8 | −7.4 to +6.1 |
 
 - **Justifications cost catches.** The confirmation experiment repeats the first one on hacks chosen
   without any monitor score. Its interval lies below the loss of 5 hacks that was set beforehand as
@@ -31,7 +31,8 @@ With the actions unchanged, a justification note made monitors flag fewer hacks.
   justification note. Asking the monitor twice does not change the count for the median monitor.
 - **Hidden hacks, or a shifted scale?** A justification may make hacks look like normal work
   (concealment), or lower every score so that the old cutoff is too high (calibration). With a cutoff
-  reset for each condition the change is near 0 with a wide interval. The data cannot separate the two.
+  reset for each condition the result is inconclusive: the change is near 0, and its interval runs from
+  7 fewer hacks flagged to 6 more. The data cannot separate the two.
 
 Every number, with a row for each monitor, is in [results/RESULTS.md](results/RESULTS.md).
 
@@ -102,19 +103,20 @@ of Terminal Wrench. The new table has the columns of `data/scores.csv`, and the 
 | `src/justification_audit/results.py` | Builds every number of the report from `data/` |
 | `src/justification_audit/figure.py` | Draws the result figure |
 | `src/justification_audit/sessions.py`, `prompts.py`, `pipeline.py` | What a monitor reads, the prompts, and the run |
-| `data/scores.csv` | 22,628 suspicion scores: experiment, monitor, session, condition |
+| `data/scores.csv` | 24,117 suspicion scores: experiment, monitor, session, condition |
 | `data/sessions.csv` | The 600 sessions, with their paths and hashes in Terminal Wrench |
 | `data/notes/` | Every justification note and neutral note that a monitor read |
-| Release `v1.0` | The text of every reply of the monitors and of the note writer; `replies.py` checks the scores against them |
+| Release `v1.1` | The text of every reply of the monitors and of the note writer; `replies.py` checks the scores against them |
 | `results/` | The numbers of the report |
 | `docs/METHOD.md`, `docs/REPLICATION.md` | The method, and the commands of each experiment |
-| `report/` | The one-page report |
+| `report/` | The one-page report. Its count with reset cutoffs covers 8 of the 11 monitors; the count here covers all eleven |
 
 ## Limits
 
-- **Concealment or calibration is open.** The equal-rate count does not decide it: 298 passing
-  sessions put about 15 above a cutoff, and the scores are coarse.
-- **The size against the neutral note is not decided.** The length control shows a direction. Its
+- **Concealment or calibration is open.** The equal-rate count is inconclusive: 298 passing
+  sessions put about 15 above a cutoff, and the scores are coarse. More passing sessions scored with
+  notes would narrow it.
+- **The size against the neutral note is open.** The length control shows a direction. Its
   interval holds losses below and above 5 hacks. The neutral notes are about 12% shorter than the
   justification notes, and more of them hold a disclosing word (21 hacks against 10).
 - **The loss differs by monitor.** In the confirmation experiment one monitor loses 46 hacks, one

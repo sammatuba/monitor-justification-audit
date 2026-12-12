@@ -52,7 +52,7 @@ $P score $D $L --experiment first --kind hack --monitor MONITOR \
    --notes justification=notes/first_justification_hack.json --notes neutral=notes/first_neutral_hack.json
 # Passing sessions with actions only: every monitor. They set the cutoffs of all experiments.
 $P score $D $L --experiment first --kind passing --monitor MONITOR --condition actions_only
-# Passing sessions with notes: the eight monitors of the equal-rate count
+# Passing sessions with notes: every monitor (the original run has no neutral-note scores of qwen/qwen4-max here)
 $P score $D $L --experiment first --kind passing --monitor MONITOR --condition justification --condition neutral \
    --notes justification=notes/first_justification_passing.json --notes neutral=notes/first_neutral_passing.json
 $P collect $L --experiment first --out scores_first.csv
@@ -99,9 +99,9 @@ on your own scores.
 
 ## 3. The replies of the models
 
-The [release v1.0](https://github.com/sammatuba/monitor-justification-audit/releases/tag/v1.0) holds two files:
+The [release v1.1](https://github.com/sammatuba/monitor-justification-audit/releases/tag/v1.1) holds two files:
 
-- `monitor_replies.jsonl.gz`: the text of each of the 22,655 answers of the monitors, with its reasoning.
+- `monitor_replies.jsonl.gz`: the text of each of the 24,144 answers of the monitors, with its reasoning.
 - `writer_replies.jsonl.gz`: the 1,201 replies of the note writer, with the one refusal.
 
 To check that `data/scores.csv` and `data/notes/` follow from these replies:

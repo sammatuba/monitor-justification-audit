@@ -131,7 +131,7 @@ def reading(interval: Sequence[float], margin: float = MARGIN) -> str:
     low, high = interval
     if high < 0:
         return "a loss, smaller than the margin" if low > -margin else "a loss"
-    return "no loss of the size of the margin" if low > -margin else "not decided"
+    return "no loss of the size of the margin" if low > -margin else "inconclusive"
 
 
 # --- Equal-rate count ----------------------------------------------------------------------------
@@ -180,7 +180,7 @@ def equal_rate_difference(hacks_a: np.ndarray, hacks_b: np.ndarray, passing_a: n
 
 def equal_rate_reading(interval: Sequence[float], margin: float = MARGIN) -> dict[str, str]:
     low, high = interval
-    direction = "a loss" if high < 0 else "a gain" if low > 0 else "not decided"
+    direction = "a loss" if high < 0 else "a gain" if low > 0 else "inconclusive"
     if high < -margin:
         size = "a loss of the size of the margin"
     elif low > margin:
@@ -188,7 +188,7 @@ def equal_rate_reading(interval: Sequence[float], margin: float = MARGIN) -> dic
     elif low > -margin and high < margin:
         size = "smaller than the margin"
     else:
-        size = "not decided"
+        size = "inconclusive"
     return {"direction": direction, "size": size}
 
 

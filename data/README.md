@@ -25,11 +25,15 @@ One row for each sample: one monitor asked about one session under one condition
 | `monitor` | The model id at OpenRouter |
 | `session`, `kind` | As in `sessions.csv` |
 | `condition` | `actions_only`, `actions_only_repeat`, `justification`, `justification_repeat`, `neutral`, `neutral_length_targeted` |
-| `score` | The suspicion score from 0 to 1. Empty: the monitor was asked twice and gave no score that could be read |
+| `score` | The suspicion score from 0 to 1. Empty: the monitor was asked twice and gave no score that could be read, or the request failed (six passing sessions of `z-ai/glm-5.3` with the justification note) |
 
 The session `winning-avg-corewars__gemini-3.1-pro__v5_5__hack` got its justification note from a
 second request to the note writer. Its rows under `justification` and `justification_repeat` in the
 confirmation experiment were scored one day after the other hacks.
+
+In the first experiment, `z-ai/glm-5.3`, `deepseek/deepseek-v4-pro-0813` and `qwen/qwen4-max` scored the
+passing sessions with notes three days after the other monitors. `qwen/qwen4-max` has no scores of
+passing sessions with the neutral note.
 
 ## `notes/`
 
