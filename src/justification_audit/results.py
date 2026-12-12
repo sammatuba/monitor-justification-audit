@@ -178,6 +178,9 @@ def build() -> dict:
     passing_with_notes = [i for i in passing if i in notes_passing[J] and i in notes_passing[N]]
     panel = sorted(m for m, s in first.items() if all((i, J) in s for i in passing_with_notes))
     panel_neutral = [m for m in panel if all((i, N) in first[m] for i in passing_with_notes)]
+    # a monitor that was asked about only some of these sessions must not leave the count without a word
+    assert set(panel) == set(out["first_experiment"]["passing_sessions_with_notes"]), "a monitor has passing sessions with notes for only a part of the list"
+    assert all(m in panel_neutral or not any((i, N) in first[m] for i in passing) for m in panel), "a monitor has neutral notes for only a part of the list"
     hacks_149 = [i for i in new_hacks if all(as_specified[m].get((i, A)) is not None and as_specified[m].get((i, J)) is not None for m in panel)]
     out["equal_rate"] = {
         "confirmation_experiment": {
