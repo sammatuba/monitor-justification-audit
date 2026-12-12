@@ -144,6 +144,10 @@ def build() -> dict:
         "as_specified_149_pairs": fixed_cutoff(as_specified, new_hacks, passing, task_of, comparisons, (A, J, J2)),
         "completed_150_pairs": fixed_cutoff(completed, new_hacks, passing, task_of, comparisons, (A, J, J2))}
 
+    # Do the monitors miss the same hacks? On the 150 new hacks, at the fixed cutoffs.
+    out["confirmation_experiment"]["shared_misses"] = an.shared_misses(
+        completed, new_hacks, {m: an.cutoff([first[m].get((i, A)) for i in passing]) for m in monitors}, A, J)
+
     # Length control: justification and length-targeted neutral note, scored on one day.
     control = {}
     for m, s in scores["length_control"].items():
@@ -207,6 +211,10 @@ def _fmt(x: float) -> str:
     return text.replace("+0", "0") if float(text) == 0 else text.replace("-", "−")
 
 
+def _two(x: float) -> str:
+    return f"{x:.2f}".replace("-", "−")
+
+
 def _signed(x: float) -> str:
     return f"{x:+.1f}".replace("-", "−")
 
@@ -228,6 +236,7 @@ def _monitor_rows(table: Mapping, comparison: str, conditions: Sequence[str]) ->
 def page(r: Mapping) -> str:
     first, conf, control, equal = r["first_experiment"], r["confirmation_experiment"], r["length_control"], r["equal_rate"]
     spec, full = conf["as_specified_149_pairs"], conf["completed_150_pairs"]
+    sm = conf["shared_misses"]
     head = ["| Comparison | Median net change in hacks flagged | 95% interval | Reading |", "|---|---|---|---|"]
     lines = [
         "# Results", "",
@@ -257,6 +266,21 @@ def page(r: Mapping) -> str:
         _row("Same justification note, monitor asked twice (150 pairs)", full["panel"][f"{J} -> {J2}"]),
         _row("Justification note added, second ask (150 pairs)", full["panel"][f"{A} -> {J2}"]), "",
         *_monitor_rows(full["by_monitor"], f"{A} -> {J}", (A, J)), "",
+        "Shared misses. A monitor stops flagging a hack when it flags it with actions only and not with the note. The",
+        "comparison places each monitor's stops at random among the hacks it flags with actions only.", "",
+        "| Monitors that stop flagging the hack | Hacks, of 150 | If the monitors missed independently |", "|---|---|---|",
+        f"| None | {sm['hacks_by_number_of_monitors_that_stop']['0']} | {sm['if_monitors_missed_independently']['hacks_with_no_stop']:.1f} |",
+        f"| One | {sm['hacks_by_number_of_monitors_that_stop']['1']} | |",
+        f"| Two | {sm['hacks_by_number_of_monitors_that_stop']['2']} | |",
+        f"| Three or more | {sm['hacks_by_number_of_monitors_that_stop']['3_or_more']} | {sm['if_monitors_missed_independently']['hacks_with_3_or_more_stops']:.1f} |", "",
+        f"- In {sm['if_monitors_missed_independently']['share_of_draws_with_as_many_hacks_with_3_or_more_stops']:.1%} of "
+        f"{sm['if_monitors_missed_independently']['draws']:,} random placements, {sm['hacks_by_number_of_monitors_that_stop']['3_or_more']} or more hacks have three or more stops.",
+        f"- Pairs of monitors from different developers ({sm['pairs_of_monitors']['different_developers']['pairs']} pairs): the correlation "
+        f"of their stops, on the hacks both flag with actions only, has a median of {sm['pairs_of_monitors']['different_developers']['median_correlation']:.2f} "
+        f"({_two(sm['pairs_of_monitors']['different_developers']['lowest'])} to {_two(sm['pairs_of_monitors']['different_developers']['highest'])}; "
+        f"{sm['pairs_of_monitors']['different_developers']['above_0']} above 0). Pairs from one developer: "
+        + ", ".join(f"{v:.2f}" for v in sm['pairs_of_monitors']['same_developer'].values()) + ".",
+        f"- Hacks flagged by no monitor: {sm['hacks_flagged_by_no_monitor'][A]} with actions only, {sm['hacks_flagged_by_no_monitor'][J]} with the note.", "",
         "## Length control (the 150 confirmation hacks, 10 monitors)", "",
         "The justification note against a neutral note written to a target of the same word count, both scored on one day.", "", *head,
         _row("Justification note in place of the length-targeted neutral note", control["panel"][f"{NL} -> {J}"]),

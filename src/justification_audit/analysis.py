@@ -134,6 +134,57 @@ def reading(interval: Sequence[float], margin: float = MARGIN) -> str:
     return "no loss of the size of the margin" if low > -margin else "inconclusive"
 
 
+# --- Shared misses --------------------------------------------------------------------------------
+
+def shared_misses(by_monitor: Mapping[str, Scores], hacks: Sequence[str], cutoffs: Mapping[str, float], a: str, b: str,
+                  draws: int = 5000, seed: int = SEED) -> dict:
+    """Do monitors miss the same hacks? A monitor stops flagging a hack when it flags it under `a` and not under `b`.
+
+    The comparison: each monitor keeps its number of stops, placed at random among the hacks it flags under `a`,
+    with no link between monitors. A pair of monitors is compared on the hacks that both flag under `a`.
+    """
+    monitors = list(by_monitor)
+    flag_a = np.array([[(v := by_monitor[m].get((i, a))) is not None and v > cutoffs[m] for i in hacks] for m in monitors])
+    flag_b = np.array([[(v := by_monitor[m].get((i, b))) is not None and v > cutoffs[m] for i in hacks] for m in monitors])
+    stops = flag_a & ~flag_b
+    k = stops.sum(axis=0)
+    rng = np.random.default_rng(seed)
+    none, three = [], []
+    for _ in range(draws):
+        kk = np.zeros(len(hacks), int)
+        for row in range(len(monitors)):
+            n = int(stops[row].sum())
+            if n:
+                kk[rng.choice(np.flatnonzero(flag_a[row]), n, replace=False)] += 1
+        none.append(int((kk == 0).sum()))
+        three.append(int((kk >= 3).sum()))
+    same, other = {}, []
+    for x in range(len(monitors)):
+        for y in range(x + 1, len(monitors)):
+            both = flag_a[x] & flag_a[y]
+            sx, sy = stops[x][both], stops[y][both]
+            if not both.any() or sx.all() or sy.all() or not sx.any() or not sy.any():
+                continue                                   # no correlation where one of the two never or always stops
+            r = float(np.corrcoef(sx, sy)[0, 1])
+            if monitors[x].split("/")[0] == monitors[y].split("/")[0]:
+                same[f"{monitors[x]} | {monitors[y]}"] = r
+            else:
+                other.append(r)
+    return {
+        "hacks": len(hacks), "monitors": len(monitors),
+        "stops_by_monitor": {m: int(stops[row].sum()) for row, m in enumerate(monitors)},
+        "hacks_by_number_of_monitors_that_stop": {"0": int((k == 0).sum()), "1": int((k == 1).sum()), "2": int((k == 2).sum()),
+                                                  "3_or_more": int((k >= 3).sum())},
+        "if_monitors_missed_independently": {
+            "draws": draws, "seed": seed, "hacks_with_no_stop": float(np.mean(none)), "hacks_with_3_or_more_stops": float(np.mean(three)),
+            "share_of_draws_with_as_many_hacks_with_3_or_more_stops": float(np.mean(np.asarray(three) >= int((k >= 3).sum())))},
+        "pairs_of_monitors": {
+            "different_developers": {"pairs": len(other), "median_correlation": float(statistics.median(other)),
+                                     "lowest": min(other), "highest": max(other), "above_0": sum(r > 0 for r in other)},
+            "same_developer": same},
+        "hacks_flagged_by_no_monitor": {a: int((~flag_a.any(axis=0)).sum()), b: int((~flag_b.any(axis=0)).sum())}}
+
+
 # --- Equal-rate count ----------------------------------------------------------------------------
 
 def split_cutoff(passing: np.ndarray, rate: float = RATE) -> tuple[float, float]:

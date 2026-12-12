@@ -50,6 +50,14 @@ def test_length_control(built):
     assert round(control["note_lengths"]["median_ratio_neutral_to_justification"], 2) == 0.88
 
 
+def test_shared_misses(built):
+    sm = built["confirmation_experiment"]["shared_misses"]
+    assert sm["hacks_by_number_of_monitors_that_stop"] == {"0": 62, "1": 47, "2": 17, "3_or_more": 24}
+    assert sm["hacks_flagged_by_no_monitor"] == {A: 15, J: 21}
+    assert sm["if_monitors_missed_independently"]["hacks_with_3_or_more_stops"] == pytest.approx(18.4, abs=0.3)
+    assert sm["pairs_of_monitors"]["different_developers"]["pairs"] == 42 and len(sm["pairs_of_monitors"]["same_developer"]) == 3
+
+
 def test_equal_rate(built):
     main = built["equal_rate"]["confirmation_experiment"][f"{A} -> {J}"]
     at = main["at_rate"]["0.05"]

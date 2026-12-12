@@ -36,6 +36,11 @@ With the actions unchanged, a justification note made monitors flag fewer hacks.
   from 7 fewer hacks flagged to 6 more, does not rule out a remaining loss, and one monitor still
   flags 26 fewer hacks after the reset.
 
+- **Monitors miss the same hacks.** With the note, 24 of the 150 new hacks get past three or more
+  monitors that had flagged them; about 18 would if each monitor missed on its own. Pairs of monitors
+  from different developers miss the same hacks about as often as pairs from one developer. A second
+  monitor is not a second independent check.
+
 Every number, with a row for each monitor, is in [results/RESULTS.md](results/RESULTS.md).
 
 ## Design
@@ -111,7 +116,7 @@ of Terminal Wrench. The new table has the columns of `data/scores.csv`, and the 
 | Release `v1.1` | The text of every reply of the monitors and of the note writer; `replies.py` checks the scores against them |
 | `results/` | The numbers of the report |
 | `docs/METHOD.md`, `docs/REPLICATION.md` | The method, and the commands of each experiment |
-| `report/` | The one-page report. Its count with reset cutoffs covers 8 of the 11 monitors; the count here covers all eleven |
+| `report/` | The one-page report |
 
 ## Limits
 

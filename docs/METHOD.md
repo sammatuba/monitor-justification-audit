@@ -136,3 +136,14 @@ and the size (is it wholly beyond the margin of 5 hacks, or wholly inside it?).
 
 The count uses the 149 confirmation hacks that had notes when it was made and the 298 passing
 sessions of the first experiment that have both kinds of note.
+
+## 9. Shared misses
+
+Do the monitors miss the same hacks? On the 150 hacks of the confirmation experiment, a monitor
+*stops flagging* a hack when it flags it with actions only and not with the justification note. The
+count is the number of hacks for which no, one, two, or three or more monitors stop. The comparison
+keeps each monitor's number of stops and places them at random among the hacks that monitor flags
+with actions only, with no link between monitors (5,000 placements, seed 0). For a pair of
+monitors, the correlation of their stops is taken on the hacks both flag with actions only. Every
+monitor read the same note for a hack, so a shared miss can come from the note, from the hack, or
+from the monitors; the count does not separate these. It was made after the confirmation result.
