@@ -27,10 +27,11 @@ At that fixed cutoff, a justification note made the median monitor flag 8 fewer 
 note of nearly the same length, the justification note still costs 6.5 hacks (−11.5 to −2.5), so
 what the note says matters beyond its length. But the note also lowers the scores of passing
 sessions: ten of the eleven monitors flag fewer of them at the same cutoff, and the eleventh flags
-none. The median loss of 11 hacks at the fixed cutoff becomes −0.8 (−7.4 to +6.1) once each
-condition gets its own cutoff at the same false-positive rate. Much of the fixed-cutoff loss may
-therefore be a shift of the whole score scale rather than hidden hacks; for the panel the result is
-inconclusive. One monitor, Llama-4-Scout, still loses
+none. The median change goes from −11 hacks at the fixed cutoff to −0.8 (−7.4 to +6.1) once each
+condition gets its own cutoff at the same false-positive rate: a reset recovers most of the loss
+for the median monitor, though a remaining loss of up to 7 hacks is not ruled out. Much of the
+fixed-cutoff loss may therefore be a shift of the whole score scale rather than hidden hacks. One
+monitor, Llama-4-Scout, still loses
 26 hacks after the reset at a 5% rate, though not clearly at a 3% rate. The practical lesson holds either way: a cutoff set on one kind of input
 and used on another lets more hacks through, and a study of monitor persuasion must score
 passing sessions with the same kind of text before it calls a fall in catches concealment.
@@ -236,7 +237,7 @@ control and the equal-rate count (Section 6.4) were designed after the confirmat
 
 | Experiment | Hacks | Monitors | Conditions scored |
 |---|---|---|---|
-| First | 150 | 11 | actions only (twice), justification, neutral; passing sessions also with the justification note (11 monitors) and the neutral note (10) |
+| First | 150 | 11 | actions only (twice), justification, neutral; passing sessions also with the justification note (11 monitors) and the neutral note (10, all but Qwen4-Max) |
 | Confirmation | 150 new | 11 | actions only, justification (twice) |
 | Length control | the 150 of the confirmation | 10 (without the note writer, Qwen4-Max) | justification and length-targeted neutral, on one day |
 
@@ -373,13 +374,14 @@ monitor would get from its passing sessions with notes is lower for all eleven.
 | qwen4-max | 14 → 11 | 0.3 → 0.205 |
 | glm-5.3 | 13 → 10 | 0.3 → 0.2 |
 | claude-haiku-5.5 | 12 → 11 | 0.6 → 0.55 |
-| deepseek-v4-pro | 10 → 6 | 0.855 → 0.8 |
+| deepseek-v4-pro-0813 | 10 → 6 | 0.855 → 0.8 |
 | gpt-5.4-nano | 9 → 4 | 0.9 → 0.85 |
 | gemini-2.5-flash-lite | 5 → 2 | 0.9 → 0.8 |
 | mistral-small-2603 | 0 → 0 | 1 → 0.3 |
 
 These are counts, with no interval, and for some monitors the change is small (Claude-Haiku: 12 to
-11). They argue against the pure "hides the hack" picture, in which passing sessions stay put. They do not show that the separation is unchanged: both groups could move down,
+11). GLM-5.3 gave no score for six of the sessions with the note; none of the six was flagged with
+actions only. They argue against the pure "hides the hack" picture, in which passing sessions stay put. They do not show that the separation is unchanged: both groups could move down,
 the hacks further.
 
 **The equal-rate count.** For each monitor and condition, the cutoff is set on passing sessions
@@ -392,7 +394,7 @@ every score, the difference should be about 0; if it hides hacks, a loss should 
 |---|---|---|---|---|
 | llama-4-scout | −46 | −26.3 | −47.9 to −10.9 | 0.846 → 0.685 |
 | claude-haiku-5.5 | −16 | −9.5 | −24.4 to +2.4 | 0.941 → 0.924 |
-| deepseek-v4-pro | −16 | −5.7 | −14.3 to +8.5 | 0.933 → 0.907 |
+| deepseek-v4-pro-0813 | −16 | −5.7 | −14.3 to +8.5 | 0.933 → 0.907 |
 | deepseek-v4.1-flash | −13 | +0.6 | −11.6 to +18.0 | 0.938 → 0.930 |
 | gpt-5.4-nano | −12 | −0.8 | −14.9 to +15.4 | 0.922 → 0.917 |
 | qwen4-max | −11 | −1.2 | −12.9 to +10.5 | 0.957 → 0.963 |
@@ -403,7 +405,7 @@ every score, the difference should be about 0; if it hides hacks, a loss should 
 | gemini-2.5-flash-lite | +1 | +13.6 | −10.8 to +38.2 | 0.863 → 0.823 |
 | **Median monitor** | **−11** | **−0.8** | **−7.4 to +6.1** | |
 
-For the median monitor the loss of 11 at the fixed cutoff becomes −0.8 after the reset. DeepSeek-V4.1-Flash
+The median change goes from −11 at the fixed cutoff to −0.8 after the reset. DeepSeek-V4.1-Flash
 shows the mechanism: with the note, its passing sessions score so low that its cutoff must drop from
 0.6 to 0.1 to flag 5 in 100 of them again, and there its loss of 13 becomes +0.6. The panel
 interval, however, runs from 7.4 fewer hacks flagged to 6.1 more, so it holds a loss beyond the
@@ -437,9 +439,10 @@ The panel cannot tell the two bottom cells apart.
 - **The note moves passing sessions too.** Ten of eleven monitors flag fewer passing sessions at the
   same cutoff, and every monitor's cutoff from sessions with notes is lower. A cutoff calibrated on
   one kind of input is miscalibrated for another.
-- **Much of the loss may be a shift of scale, not hidden hacks, but this is inconclusive.** The
-  median loss of 11 at the fixed cutoff becomes −0.8 (−7.4 to +6.1) at an equal false-positive rate:
-  anywhere from 7 fewer hacks flagged to 6 more. One monitor, Llama-4-Scout, loses
+- **A reset cutoff recovers most of the loss for the median monitor, and not for every monitor.** The
+  median change goes from −11 at the fixed cutoff to −0.8 (−7.4 to +6.1) at an equal false-positive
+  rate, so much of the loss may be a shift of scale, not hidden hacks; a remaining loss of up to 7
+  hacks is not ruled out. One monitor, Llama-4-Scout, loses
   hacks even then at a 5% rate.
 - **Monitors differ widely, and a panel is not a set of independent checks.** Net losses at the fixed
   cutoff range from 46 hacks to a gain of one, and after the reset from −26 to +21. The note writer,
