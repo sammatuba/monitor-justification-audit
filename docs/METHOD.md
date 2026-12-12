@@ -109,7 +109,9 @@ read, and kept for the confirmation experiment.
 
 - In the first experiment the monitors also scored the passing sessions with notes: all eleven with
   the justification note, and ten with the neutral note (all but `qwen/qwen4-max`). 298 passing
-  sessions have both kinds of note.
+  sessions have both kinds of note. A count for a monitor uses the sessions for which it gave a
+  score under both conditions: all of them for nine monitors, two fewer for
+  `google/gemini-2.5-flash-lite` and seven fewer for `z-ai/glm-5.3`.
 - The length control leaves out `qwen/qwen4-max`, the note writer's own model. Its actions-only
   scores are those of the confirmation experiment.
 

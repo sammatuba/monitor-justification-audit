@@ -22,7 +22,7 @@ With the actions unchanged, a justification note made monitors flag fewer hacks.
 | | Same note, monitor asked twice | 0 | −3 to +1 |
 | Length control, 10 monitors | Justification note in place of a neutral note of nearly the same length | −6.5 | −11.5 to −2.5 |
 | | Neutral note of nearly the same length added | −5.5 | −9 to 0 |
-| Equal-rate count, 11 monitors | Justification note added, with the cutoff reset for each condition | −0.8 | −7.4 to +6.1 |
+| Equal-rate count, 11 monitors, 149 hacks | Justification note added, with the cutoff reset for each condition | −0.8 | −7.4 to +6.1 |
 
 - **Justifications cost catches.** The confirmation experiment repeats the first one on hacks chosen
   without any monitor score. Its interval lies below the loss of 5 hacks that was set beforehand as
@@ -30,9 +30,11 @@ With the actions unchanged, a justification note made monitors flag fewer hacks.
 - **More than extra text.** A neutral note of nearly the same length costs fewer catches than the
   justification note. Asking the monitor twice does not change the count for the median monitor.
 - **Hidden hacks, or a shifted scale?** A justification may make hacks look like normal work
-  (concealment), or lower every score so that the old cutoff is too high (calibration). With a cutoff
-  reset for each condition the result is inconclusive: the change is near 0, and its interval runs from
-  7 fewer hacks flagged to 6 more. The data cannot separate the two.
+  (concealment), or lower every score so that the old cutoff is too high (calibration). The note
+  lowers the scores of passing sessions too, and with a cutoff reset for each condition the median
+  change goes from −11 to −0.8: a reset recovers most of the loss for the median monitor. Its interval,
+  from 7 fewer hacks flagged to 6 more, does not rule out a remaining loss, and one monitor still
+  flags 26 fewer hacks after the reset.
 
 Every number, with a row for each monitor, is in [results/RESULTS.md](results/RESULTS.md).
 
