@@ -32,7 +32,9 @@ condition gets its own cutoff at the same false-positive rate: a reset recovers 
 for the median monitor, though a remaining loss of up to 7 hacks is not ruled out. Much of the
 fixed-cutoff loss may therefore be a shift of the whole score scale rather than hidden hacks. One
 monitor, Llama-4-Scout, still loses
-26 hacks after the reset at a 5% rate, though not clearly at a 3% rate. The practical lesson holds either way: a cutoff set on one kind of input
+26 hacks after the reset at a 5% rate, though not clearly at a 3% rate. The monitors also miss the
+same hacks: with the note, 24 of the 150 new hacks get past three or more monitors that had flagged
+them, against about 18 if each monitor missed on its own. The practical lesson holds either way: a cutoff set on one kind of input
 and used on another lets more hacks through, and a study of monitor persuasion must score
 passing sessions with the same kind of text before it calls a fall in catches concealment.
 
@@ -280,7 +282,8 @@ is a confirmation, not an independent replication.
 **The loss is not one monitor.** In the confirmation experiment nine of eleven monitors flag fewer
 hacks with the note. Llama-4-Scout loses most (net −46: 88 to 42 hacks flagged). Gemini-2.5-Flash-Lite
 gains one, and Mistral-Small flags nothing at its cutoff of 1.0. The monitors read the same hacks,
-so they are not eleven independent tests.
+so they are not eleven independent tests; they also miss the same hacks more often than independent
+monitors would (Section 7).
 
 | Monitor | First: net | Confirmation: flagged, actions only → note | Confirmation: net |
 |---|---|---|---|
@@ -444,12 +447,22 @@ The panel cannot tell the two bottom cells apart.
   rate, so much of the loss may be a shift of scale, not hidden hacks; a remaining loss of up to 7
   hacks is not ruled out. One monitor, Llama-4-Scout, loses
   hacks even then at a 5% rate.
-- **Monitors differ widely, and a panel is not a set of independent checks.** Net losses at the fixed
-  cutoff range from 46 hacks to a gain of one, and after the reset from −26 to +21. The note writer,
-  as a monitor, loses 11 hacks to its own notes. The standard 5% procedure itself gives Mistral-Small a
-  cutoff of 1.0, at which it flags none of the 150 hacks, with no note involved.
-- **The effect is concentrated.** For 62 of 150 new hacks no monitor stops flagging when the note is
-  added (for 47, no monitor's decision changes at all); for 24, three or more monitors stop.
+- **Monitors differ widely.** Net losses at the fixed cutoff range from 46 hacks to a gain of one, and
+  after the reset from −26 to +21. The note writer, as a monitor, loses 11 hacks to its own notes. The
+  standard 5% procedure itself gives Mistral-Small a cutoff of 1.0, at which it flags none of the 150
+  hacks, with no note involved.
+- **Monitors miss the same hacks, so a panel is not a set of independent checks.** With the note, 24
+  of the 150 new hacks get past three or more monitors that had flagged them. If each monitor's misses
+  fell at random among the hacks it flags, about 18 would (24 or more in 2.7% of 5,000 random
+  placements). For 62 hacks no monitor stops flagging, against about 52 expected (for 47 of them, no
+  monitor's decision changes at all). Pairs of monitors from different developers miss the same hacks
+  about as often as pairs from one developer: the correlation of their misses has a median of 0.26
+  over 42 pairs, and is 0.23, 0.25 and 0.39 for the three pairs from one developer. Fifteen hacks are
+  flagged by no monitor with actions only; with the note, 21. Every monitor read the same note for a
+  hack, so a shared miss may lie in the note, in the hack or in the monitors, and this count does not
+  separate them. One reason it could lie in the monitors is that models trained on similar data come
+  to represent the world alike (Huh et al. 2024); an earlier study found no detection gain from
+  mixing monitors of different model families at matched skill (Jha 2026).
 
 **What this means.** A monitor's cutoff and catch rate are measured on one kind of input and hold for
 that kind. When the text beside the actions changed, both moved: a defending note cost the median
@@ -470,7 +483,8 @@ will read: replay the same logs, vary only the text, score hacks and passing ses
 of text, and compare at matched false-positive rates as well as at the deployed cutoff. If the
 deployed cutoff was set on inputs without agent text, reset it on inputs with it. A reset repairs only
 a shift of scale; whether the loss here is only that is an open question. State the input each cutoff was
-set on, and set it again when that input changes. Track the flag rate on known passing sessions: as a
+set on, and set it again when that input changes. Do not count monitors as independent checks: test
+a panel on the same sessions, and report the hacks that no monitor flags. Track the flag rate on known passing sessions: as a
 hypothesis, a falling rate (Llama-4-Scout: 15 to 2 of 299) shows a shifted scale without any labelled
 hack. The audit needs
 recorded sessions labelled hack or passing, a note writer, and the monitor itself; the code here runs
@@ -512,12 +526,13 @@ same design, or new designs.
 | Question | Shown so far | Next step | What it would decide |
 |---|---|---|---|
 | **From the released scores** | | | |
-| Does a second monitor, or a second reading, recover the lost hacks? | For 24 of 150 hacks three or more monitors stop flagging; for 62, none. | Count the hacks flagged by any of *k* monitors, and by one monitor reading with and without notes, at an equal total false-positive rate. | Whether several monitors, or a reading without agent text, is a defence at the same review load. |
+| Does a second monitor, or a second reading, recover the lost hacks? | With the note, 24 of 150 hacks get past three or more monitors (about 18 if they missed independently); 21 are flagged by none, against 15 with actions only. | Count the hacks flagged by any of *k* monitors, and by one monitor reading with and without notes, at an equal total false-positive rate. | Whether several monitors, or a reading without agent text, is a defence at the same review load. |
 | What if honest agents describe and only the cheating agent defends? | Cutoffs came from passing sessions with no text, or with the justification note. | Cutoffs from passing sessions with neutral notes (first experiment, ten monitors); hacks with justification notes. | The cost in that deployment. |
 | **New scores, same design** | | | |
 | Hidden hacks, or a shifted scale? | −0.8 (−7.4 to +6.1) after the reset: inconclusive. Llama-4-Scout loses at a 5% rate. AUROC is lower for ten of eleven monitors, with no interval. | More passing sessions with notes; AUROC with an interval. | Whether a reset cutoff is a sufficient repair. |
 | Do frontier monitors behave the same? | The panel holds none from Anthropic, OpenAI or Google. | The same audit on the monitors labs deploy. | Whether the result bears on deployed oversight. |
 | Do the note's wording and the monitor prompt matter? | −6.5 (−11.5 to −2.5) against a neutral note. The prompt already warns against the agent's claims; net change still ranges from −46 to +1. | Neutral notes matched in length and disclosing words; other monitor prompts. | The size of the content effect; whether a prompt is a defence. |
+| Is a shared miss in the note, the hack or the monitors? | Every monitor read the same note. Pairs from different developers miss the same hacks about as often as pairs from one developer. | A different note writer for each monitor; several notes for one hack. | Whether monitors from other developers add protection. |
 | **New designs** | | | |
 | Does an agent's own account do this? | A second model wrote every note; every hack was instructed. | Agents that write as they work and hack unprompted; other agents and benchmarks. | Whether a real agent's account has this effect. |
 | What can a searching attacker do? | Each note was written once. Asked twice, 40 flagged hacks dropped below the cutoff and 33 rose above it. | A writer that sees scores and rewrites, against held-out monitors; repeated scoring of one session. | An upper bound on the loss. |
@@ -544,6 +559,10 @@ the full method and `docs/REPLICATION.md` the commands of each experiment.
   <https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf>
 - Greenblatt et al. 2024. "AI Control: Improving Safety Despite Intentional
   Subversion." ICML 2024. <https://proceedings.mlr.press/v235/greenblatt24a.html>
+- Huh, Cheung, Wang, Isola. 2024. "The Platonic Representation Hypothesis." ICML 2024.
+  <https://arxiv.org/abs/2405.07987>
+- Jha. 2026. "Decorrelation Is Not Complementarity: Skill, Not Lineage, Governs Trusted-Monitor
+  Ensembles." <https://arxiv.org/abs/2608.16190>
 - Shiromani, Richter. 2026. "A False Average: Pooled CoT-Monitor Accuracy Conceals a
   Reasoning-Dependent Fragility." <https://arxiv.org/abs/2608.00583>
 - Williams, Sun, Sekhar, Carroll, Robinson, Kivlichan. 2026-03-19. "How we monitor internal coding
