@@ -4,6 +4,7 @@ title: "Do AI monitors flag fewer hacks when they read a justification? Code and
 authors:
   - family-names: Matuba
     given-names: Sam
+    website: "https://sammatuba.com"
 year: 2026
 url: "https://github.com/sammatuba/monitor-justification-audit"
 license: MIT
