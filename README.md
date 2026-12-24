@@ -159,3 +159,9 @@ Code: MIT ([LICENSE](LICENSE)). Data in `data/` and `results/`: CC BY 4.0. The m
 access, Python with NumPy for the counts, and Claude Code and Codex as coding assistants.
 
 A short summary is at [sammatuba.com/research/monitor-justification-audit](https://sammatuba.com/research/monitor-justification-audit).
+
+## Citation
+
+Please use [CITATION.cff](CITATION.cff) to cite this study. The code is MIT. Data in `data/`
+and `results/` use CC BY 4.0. The Terminal Wrench prompt keeps Apache 2.0. This citation
+request adds no conditions to the existing licenses.
